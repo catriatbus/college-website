@@ -1,0 +1,304 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ── CSS Custom Properties (Dark Mode Default) ── */
+:root {
+  --bg-base:        #0D0D14;
+  --bg-surface:     #111118;
+  --bg-card:        #16161F;
+  --bg-elevated:    #1E1E2A;
+  --bg-input:       #1E1E2A;
+  --bg-modal:       #1A1A24;
+  --border:         #2A2A3C;
+  --border-subtle:  #222230;
+  --text-primary:   #F0F0FF;
+  --text-secondary: #8A8AA8;
+  --text-muted:     #55556A;
+  --blue:           #3B7FEB;
+  --blue-bright:    #4D8FFF;
+  --blue-tint:      rgba(59,127,235,0.15);
+  --green:          #22C55E;
+  --green-tint:     rgba(34,197,94,0.15);
+  --amber:          #F59E0B;
+  --amber-tint:     rgba(245,158,11,0.15);
+  --red:            #EF4444;
+  --red-tint:       rgba(239,68,68,0.15);
+  --orange:         #F97316;
+  --orange-tint:    rgba(249,115,22,0.15);
+}
+
+/* ── Light Mode Overrides ── */
+.light {
+  --bg-base:        #F5F7FA;
+  --bg-surface:     #FFFFFF;
+  --bg-card:        #FFFFFF;
+  --bg-elevated:    #F0F4FF;
+  --bg-input:       #FFFFFF;
+  --bg-modal:       #FFFFFF;
+  --border:         #E5E7EB;
+  --border-subtle:  #F3F4F6;
+  --text-primary:   #111827;
+  --text-secondary: #6B7280;
+  --text-muted:     #9CA3AF;
+}
+
+/* ── Base Styles ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Transitions ── */
+* {
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--blue);
+}
+
+/* ── Range Slider ── */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid var(--blue);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid var(--blue);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+/* ── Utility Classes using CSS vars ── */
+.bg-base    { background-color: var(--bg-base); }
+.bg-surface { background-color: var(--bg-surface); }
+.bg-card    { background-color: var(--bg-card); }
+.bg-elevated{ background-color: var(--bg-elevated); }
+.bg-input   { background-color: var(--bg-input); }
+.bg-modal   { background-color: var(--bg-modal); }
+
+.border-default { border-color: var(--border); }
+.border-subtle  { border-color: var(--border-subtle); }
+
+.text-primary   { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted     { color: var(--text-muted); }
+
+/* ── Card Base ── */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+}
+
+/* ── Input Base ── */
+.input-base {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  width: 100%;
+  transition: border-color 150ms ease;
+}
+.input-base::placeholder {
+  color: var(--text-muted);
+}
+.input-base:focus {
+  border-color: var(--blue);
+}
+
+/* ── Button Base ── */
+.btn-primary {
+  background-color: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+.btn-primary:hover {
+  background-color: var(--blue-bright);
+}
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--blue);
+  border: 1px solid var(--blue);
+  border-radius: 8px;
+  padding: 9px 20px;
+  font-weight: 500;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+.btn-outline:hover {
+  background-color: var(--blue-tint);
+}
+
+.btn-ghost {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 150ms ease;
+}
+.btn-ghost:hover {
+  background-color: var(--border);
+}
+
+/* ── Table Base ── */
+.table-container {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.table-header {
+  background-color: var(--bg-elevated);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.table-row-even { background-color: var(--bg-card); }
+.table-row-odd  { background-color: var(--bg-elevated); }
+.table-row:hover { background-color: rgba(59,127,235,0.05); }
+
+/* ── Status Pills ── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.pill-green  { background: var(--green-tint);  color: var(--green); }
+.pill-amber  { background: var(--amber-tint);  color: var(--amber); }
+.pill-red    { background: var(--red-tint);    color: var(--red); }
+.pill-blue   { background: var(--blue-tint);   color: var(--blue); }
+.pill-neutral{ background: var(--bg-elevated); color: var(--text-secondary); }
+
+/* ── Toast Animations ── */
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+.toast-enter {
+  animation: slideInRight 200ms ease forwards;
+}
+.toast-exit {
+  animation: fadeOut 300ms ease forwards;
+}
+
+/* ── Sidebar Active Item ── */
+.sidebar-active {
+  background-color: var(--blue);
+  color: white;
+  font-weight: 600;
+  border-radius: 0 8px 8px 0;
+  margin-left: 0;
+  margin-right: 8px;
+}
+.sidebar-inactive {
+  color: var(--text-secondary);
+  border-radius: 8px;
+  margin: 0 8px;
+}
+.sidebar-inactive:hover {
+  background-color: var(--bg-elevated);
+}
+
+/* ── Grade Badge ── */
+.grade-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* ── Feedback Slider Track Fill ── */
+.slider-filled {
+  background: linear-gradient(
+    to right,
+    var(--blue) var(--fill, 50%),
+    var(--border) var(--fill, 50%)
+  );
+}
